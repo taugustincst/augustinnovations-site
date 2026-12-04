@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De-identification Model Evaluation — Live Results · AugustInnovations LLC</title>
+<meta name="description" content="Published evaluation results for AugustInnovations' clinical de-identification name-recognition model. Every candidate is graded against a fixed nine-line pass bar; results are posted as they land, passes and failures alike.">
+<link rel="canonical" href="https://augustinnovations.io/showcase/deid-results.html">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<style>
+  :root{
+    --navy:#16324A; --navy-deep:#0F2436; --teal:#177A6B; --teal-dark:#11604F;
+    --gold:#C9902E; --ink:#1C2733; --muted:#5A6B7A; --paper:#F7F5F0; --card:#FFFFFF;
+    --line:#E2DDD2; --radius:14px; --pass:#11604F; --fail:#A33327;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.6}
+  h1,h2,h3,.sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+  a{color:var(--teal-dark)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  header{background:var(--navy);color:#fff}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 0;flex-wrap:wrap;gap:10px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img.logo{width:42px;height:42px;display:block}
+  .brand .mark{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:800;font-size:24px;letter-spacing:.4px;color:#fff;line-height:1}
+  .brand .mark span{color:var(--gold)}
+  .brand .by{font-size:13px;color:#B9C9D6;margin-top:3px}
+  nav a{color:#E7EEF3;text-decoration:none;margin-left:22px;font-size:15px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+  nav a:hover{color:var(--gold)}
+  nav a.cta{background:var(--gold);color:var(--navy-deep);padding:8px 16px;border-radius:8px;font-weight:700}
+  .hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 100%);color:#fff;padding:44px 0 50px}
+  .hero h1{font-size:34px;line-height:1.2;margin:0 0 14px;font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.lede{font-size:18.5px;color:#D7E3EC;max-width:800px;margin:0}
+  .crumb{font-size:14px;color:var(--muted);margin:22px 0 0;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+  section{padding:38px 0 4px}
+  h2{font-size:26px;color:var(--navy);margin:0 0 8px;font-weight:800}
+  .kicker{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:2.5px;font-size:12.5px;color:var(--teal);font-weight:700;margin:0 0 10px}
+  .sub{color:var(--muted);max-width:820px;margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin:0 0 20px}
+  .tblwrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 20px}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:880px}
+  th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--navy);background:#F1EEE5}
+  td:first-child,th:first-child{text-align:left;white-space:normal;min-width:170px}
+  tr:last-child td{border-bottom:none}
+  .p{color:var(--pass);font-weight:700}
+  .f{color:var(--fail);font-weight:700}
+  .note{font-size:14px;color:var(--muted)}
+  .status{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.4px;padding:2px 9px;border-radius:12px;background:#E3EFEA;color:var(--teal-dark)}
+  .status.wait{background:#F3E8CF;color:#7A5A14}
+  .status.blocked{background:#F6E0DB;color:var(--fail)}
+  footer{background:var(--navy-deep);color:#B9C9D6;margin-top:54px;padding:30px 0;font-size:14.5px}
+  footer a{color:#E7EEF3}
+  ul.tight{margin:6px 0 0;padding-left:20px}
+  ul.tight li{margin-bottom:5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="../index.html">
+      <img class="logo" src="../logo.svg" alt="">
+      <span><span class="mark">August<span>Innovations</span></span><div class="by">AugustInnovations LLC · Plumas Lake, CA</div></span>
+    </a>
+    <nav>
+      <a href="../index.html#products">Products</a>
+      <a href="../index.html#showcase">Showcase</a>
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#about">About</a>
+      <a href="../non-medical.html">Non-Medical Software</a>
+      <a class="cta" href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>De-identification model evaluation, <em>published as it runs</em></h1>
+    <p class="lede">AugustInnovations is training a small, fully offline language model that finds people's names in clinical free text — the assistive tagger inside our CSeed de-identification work. Every candidate model is graded against the same fixed nine-line pass bar, and the results are posted here as they land, passes and failures alike.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="crumb"><a href="../index.html#showcase">Showcase</a> · <a href="clinical-deidentification.html">Clinical de-identification</a> · Model evaluation</p>
+
+  <section>
+    <p class="kicker">The pass bar</p>
+    <h2>Nine lines, fixed in advance</h2>
+    <p class="sub">The bar was set before the current training runs began and does not move to fit a result. Eight lines grade a candidate against held-out invented notes, sealed test layouts, and a borrowed reference model already used in the field; a ninth grades it against real-world chart layouts. Training and grading use invented data only — no real patient information is used to train or score these models.</p>
+    <div class="card">
+      <ul class="tight">
+        <li><b>Held-out recall</b> — finds at least 99% of the names in notes it has never seen.</li>
+        <li><b>Clinical phrases kept</b> — leaves clinical wording that merely looks like a name untouched.</li>
+        <li><b>Sealed-layout recall</b> — matches or beats the reference model on sealed test layouts.</li>
+        <li><b>Role accuracy</b> — at least 97% correct on <i>whose</i> name it is: the patient, a clinician, a relative.</li>
+        <li><b>Size and speed</b> — small enough to ship in a desktop app, and at least twice as fast as the reference model.</li>
+        <li><b>Clean page</b> — replaces nothing on a page that contains no names.</li>
+        <li><b>Faxed chart</b> — still finds the seeded name on a degraded, fax-style chart.</li>
+        <li><b>Ninth line</b> — holds up on every one of six real-world chart layouts.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">Results</p>
+    <h2>Every model, side by side</h2>
+    <p class="sub">Role accuracy is the hardest line and the one that decides between candidates: a de-identification tool that cannot tell the patient from the care team is not ready, however much it finds. The reference model stays in production until a candidate passes all nine lines.</p>
+    <div class="tblwrap">
+      <table>
+        <tr><th>Model</th><th>Training notes</th><th>Lines passed</th><th>Role accuracy (bar 97%)</th><th>Patients recognised</th><th>Held-out recall</th><th>Sealed recall</th><th>Size</th><th>Speed</th><th>Status</th></tr>
+        <tr><td><b>Reference model</b> (borrowed, in production)</td><td>—</td><td>—</td><td>—</td><td>93.3%</td><td>98.42%</td><td>95.53%</td><td>109 MB</td><td>1.0×</td><td><span class="status">Production default</span></td></tr>
+        <tr><td>Trial model (early draft)</td><td>16,000</td><td>6 of 9</td><td class="f">60.22%</td><td>96.7%</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="status">Not a candidate</span></td></tr>
+        <tr><td>Run 1</td><td>59,570</td><td>6 of 8</td><td class="f">68.56%</td><td>63.3%</td><td class="p">99.70%</td><td class="p">95.59%</td><td>29 MB</td><td>6.3×</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>Run 2</td><td>61,187</td><td>4 of 8</td><td class="f">72.13%</td><td>70.0%</td><td class="p">99.76%</td><td class="f">95.47%</td><td>29 MB</td><td>8.7×</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>Run 3</td><td>68,963</td><td>6 of 8</td><td class="f">74.87%</td><td>95.8%</td><td class="p">99.64%</td><td class="p">96.10%</td><td>29 MB</td><td>6.3×</td><td><span class="status wait">Official grading in progress</span></td></tr>
+        <tr><td>Clinical MobileBERT on run 1 data</td><td>59,570</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>27 MB</td><td>—</td><td><span class="status wait">Grading in progress</span></td></tr>
+        <tr><td>Clinical MobileBERT on run 2 data</td><td>61,187</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>27 MB</td><td>—</td><td><span class="status wait">Grading in progress</span></td></tr>
+        <tr><td>Google MobileBERT on run 1 data</td><td>59,570</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>27 MB</td><td>—</td><td><span class="status wait">Training</span></td></tr>
+        <tr><td>Google MobileBERT on run 2 data</td><td>61,187</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>27 MB</td><td>—</td><td><span class="status wait">Queued</span></td></tr>
+      </table>
+    </div>
+    <p class="note">Run 3's row shows its preliminary grading; the official grading on the reference reader and the ninth line on all six charts are in progress and will replace it. Full per-line detail for every graded run is kept in the project's evaluation record.</p>
+  </section>
+
+  <section>
+    <p class="kicker">Next experiments</p>
+    <h2>The Round A variants</h2>
+    <p class="sub">One dataset (run 3's), one recipe, one change at a time — so any movement in the score belongs to the change, not the noise. A combined variant takes the winning settings once each row is graded.</p>
+    <div class="tblwrap">
+      <table>
+        <tr><th>Variant</th><th>The one change</th><th>Status</th></tr>
+        <tr><td>A0</td><td>Run 3 itself — the control</td><td><span class="status">Graded (above)</span></td></tr>
+        <tr><td>A1</td><td>Wider reading window (256 tokens)</td><td><span class="status blocked">Waiting on trainer support</span></td></tr>
+        <tr><td>A2</td><td>Widest reading window (512 tokens)</td><td><span class="status blocked">Waiting on trainer support</span></td></tr>
+        <tr><td>A3</td><td>Twice the training passes, role errors weighted double</td><td><span class="status blocked">Waiting on trainer support</span></td></tr>
+        <tr><td>A4</td><td>Google MobileBERT base</td><td><span class="status wait">Scheduled</span></td></tr>
+        <tr><td>A4c</td><td>Clinical MobileBERT base — the base we start from</td><td><span class="status wait">Scheduled</span></td></tr>
+        <tr><td>A4b</td><td>Deeper BERT base (8 layers)</td><td><span class="status wait">Scheduled</span></td></tr>
+        <tr><td>A5</td><td>The winning settings, combined</td><td><span class="status wait">Defined from A-series results</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">The ninth line</p>
+    <h2>Real chart layouts</h2>
+    <p class="sub">Six real-world chart layouts, each graded on whether the model finds the patient's names without inventing patients who are not there. A candidate passes the ninth line only if every chart holds. None has yet — the header-notes experiment (proof7) comes closest, and run 3 is the first model trained with both role cues and page-header examples.</p>
+    <div class="tblwrap">
+      <table>
+        <tr><th>Model</th><th>Chart 1</th><th>Chart 2</th><th>Chart 3</th><th>Chart 4</th><th>Chart 5</th><th>Chart 6</th><th>Charts held</th></tr>
+        <tr><td>Reference model</td><td>83.5%</td><td>96.0%</td><td>90.4%</td><td>96.3%</td><td>96.4%</td><td>95.3%</td><td>—</td></tr>
+        <tr><td>Run 2</td><td class="p">88.5% · pass</td><td class="f">46.1%</td><td class="f">96.4%</td><td class="f">86.1%</td><td class="f">89.3%</td><td class="p">95.3% · pass</td><td>2 of 6</td></tr>
+        <tr><td>Proof variant (header notes)</td><td>—</td><td class="p">pass</td><td class="p">97.1% · pass</td><td class="f">98.8%</td><td class="p">99.0% · pass</td><td class="p">99.6% · pass</td><td>4 of 6</td></tr>
+        <tr><td>Run 3</td><td colspan="6">Grading in progress</td><td>—</td></tr>
+      </table>
+    </div>
+    <p class="note">Percentages are patient-name recognition on each chart; a chart can score high and still fail if the model also marks people who are not the patient.</p>
+  </section>
+
+  <section>
+    <p class="kicker">Why publish failures</p>
+    <h2>The bar is the product</h2>
+    <p class="sub">De-identification is a trust claim. Publishing the grading — including the runs that missed, and by how much — is how we show the claim is earned rather than asserted. When a candidate passes all nine lines, this page will say so, and the production default will change.</p>
+    <p class="note">Results as of December 3, 2026, 6:40 PM PT. This page is updated as each run is graded. It describes a research and evaluation program; the models listed as candidates are not in production use.</p>
+  </section>
+
+  <div style="margin:34px 0 10px">
+    <a href="clinical-deidentification.html">← Clinical de-identification</a> &nbsp;·&nbsp;
+    <a href="../index.html#showcase">All case studies →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>AugustInnovations LLC · Plumas Lake, California · <a href="../index.html#contact">Contact</a></p>
+    <p>Products: <a href="https://sudsdata.com/">SUDS</a> · <a href="https://clinicalperimeter.com/">Clinical Perimeter</a> · <a href="https://releasereaper.io/">ReleaseReaper</a> · <a href="https://inkspireai.xyz/">Inkspire</a> · <a href="../non-medical.html">Non-Medical Software</a> · <a href="../documents/index.html">Business documents</a></p>
+  </div>
+</footer>
+</body>
+</html>
