@@ -97,7 +97,7 @@
         <li><b>Size and speed</b> — small enough to ship in a desktop app, and at least twice as fast as the reference model.</li>
         <li><b>Clean page</b> — replaces nothing on a page that contains no names.</li>
         <li><b>Faxed chart</b> — still finds the seeded name on a degraded, fax-style chart.</li>
-        <li><b>Ninth line</b> — holds up on every one of six real-world chart layouts.</li>
+        <li><b>Ninth line</b> — holds up on every one of fifteen real-world chart layouts.</li>
       </ul>
     </div>
   </section>
@@ -118,6 +118,16 @@
         <tr><td>Clinical MobileBERT on run 2 data</td><td>61,187</td><td>6 of 8</td><td class="f">83.73%</td><td>70.4%</td><td class="p">99.76%</td><td class="p">95.91%</td><td>27 MB</td><td>3.3×</td><td><span class="status">Graded</span></td></tr>
         <tr><td>Google MobileBERT on run 1 data</td><td>59,570</td><td>7 of 8</td><td class="f">81.61%</td><td>90.0%</td><td>—</td><td class="p">95.78%</td><td>27 MB</td><td>—</td><td><span class="status">Graded</span></td></tr>
         <tr><td>Google MobileBERT on run 2 data</td><td>61,187</td><td>5 of 8</td><td class="f">80.42%</td><td>90.0%</td><td>—</td><td class="f">95.41%</td><td>27 MB</td><td>—</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>A4b — deeper BERT base (8 layers)</td><td>68,963</td><td>7 of 8</td><td class="f">88.63%</td><td>96.7%</td><td class="p">99.76%</td><td>—</td><td>42 MB</td><td>2.5×</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>A4 — Google MobileBERT base</td><td>68,963</td><td>5 of 8</td><td class="f">86.57%</td><td>96.7%</td><td class="p">99.76%</td><td>—</td><td>27 MB</td><td>3.8×</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>A4c — Clinical MobileBERT base</td><td>68,963</td><td>5 of 8</td><td class="f">85.94%</td><td>98.8%</td><td class="p">99.76%</td><td>—</td><td>27 MB</td><td>2.9×</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>A1 — wider window (256)</td><td>68,963</td><td>7 of 8</td><td class="f">76.22%</td><td>98.3%</td><td class="p">99.76%</td><td>—</td><td>29 MB</td><td>6.3×</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>A3e — twice the passes (8 epochs)</td><td>68,963</td><td>6 of 8</td><td class="f">73.67%</td><td>78.8%</td><td class="p">99.76%</td><td>—</td><td>29 MB</td><td>6.2×</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>A3r — role-weighted loss ×2</td><td>68,963</td><td>7 of 8</td><td class="f">71.66%</td><td>94.2%</td><td class="p">99.76%</td><td>—</td><td>29 MB</td><td>6.3×</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>A2 — widest window (512)</td><td>68,963</td><td>6 of 8</td><td class="f">69.17%</td><td>100%</td><td class="p">99.76%</td><td>—</td><td>29 MB</td><td>4.5×</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>A3b — 8 epochs + role weight ×2</td><td>68,963</td><td>5 of 8</td><td class="f">69.19%</td><td>82.1%</td><td class="p">99.76%</td><td>—</td><td>29 MB</td><td>8.8×</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>MiniLM-L12 base</td><td>68,963</td><td>5 of 8</td><td class="f">90.76%</td><td>99.2%</td><td class="p">99.76%</td><td class="p">96.16%</td><td>34 MB</td><td>3.9×</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>ELECTRA-small base</td><td>68,963</td><td>6 of 8</td><td class="f">69.99%</td><td>85.0%</td><td class="p">99.76%</td><td class="p">95.78%</td><td>14 MB</td><td>6.8×</td><td><span class="status">Graded</span></td></tr>
       </table>
     </div>
     <p class="note">Run 3's row is its official grading (December 4, 2026): seven of the eight graded lines pass, and role accuracy is the only failure. Its ninth line, on the seeded charts below, is graded separately from the published candidate. Full per-line detail for every graded run is kept in the project's evaluation record.</p>
@@ -131,12 +141,12 @@
       <table>
         <tr><th>Variant</th><th>The one change</th><th>Status</th></tr>
         <tr><td>A0</td><td>Run 3 itself — the control</td><td><span class="status">Graded (above)</span></td></tr>
-        <tr><td>A1</td><td>Wider reading window (256 tokens)</td><td><span class="status wait">Running in session 2</span></td></tr>
-        <tr><td>A2</td><td>Widest reading window (512 tokens)</td><td><span class="status wait">Running in session 2</span></td></tr>
-        <tr><td>A3</td><td>Twice the training passes, role errors weighted double</td><td><span class="status wait">Running in session 2</span></td></tr>
-        <tr><td>A4</td><td>Google MobileBERT base</td><td><span class="status wait">Running in session 2</span></td></tr>
-        <tr><td>A4c</td><td>Clinical MobileBERT base — the base we start from</td><td><span class="status wait">Running in session 2</span></td></tr>
-        <tr><td>A4b</td><td>Deeper BERT base (8 layers)</td><td><span class="status wait">Running in session 2</span></td></tr>
+        <tr><td>A1</td><td>Wider reading window (256 tokens)</td><td><span class="status">Graded (above)</span></td></tr>
+        <tr><td>A2</td><td>Widest reading window (512 tokens)</td><td><span class="status">Graded (above)</span></td></tr>
+        <tr><td>A3</td><td>Twice the training passes, role errors weighted double</td><td><span class="status">Graded (above)</span></td></tr>
+        <tr><td>A4</td><td>Google MobileBERT base</td><td><span class="status">Graded (above)</span></td></tr>
+        <tr><td>A4c</td><td>Clinical MobileBERT base — the base we start from</td><td><span class="status">Graded (above)</span></td></tr>
+        <tr><td>A4b</td><td>Deeper BERT base (8 layers)</td><td><span class="status">Graded (above)</span></td></tr>
         <tr><td>A5</td><td>The winning settings, combined</td><td><span class="status wait">Defined from A-series results</span></td></tr>
       </table>
     </div>
@@ -145,17 +155,18 @@
   <section>
     <p class="kicker">The ninth line</p>
     <h2>Real chart layouts</h2>
-    <p class="sub">Six real-world chart layouts, each graded on whether the model finds the patient's names without inventing patients who are not there. A candidate passes the ninth line only if every chart holds. None has yet — the header-notes experiment (proof7) comes closest, and run 3 is the first model trained with both role cues and page-header examples.</p>
+    <p class="sub">Fifteen real-world chart layouts, each graded on whether the model finds the patient's names without inventing patients who are not there. A candidate passes the ninth line only if every chart holds. None has held on all fifteen yet — run 3 comes closest, at 14 of 15. The table below details the original six layouts; the fifteen-layout totals follow it.</p>
     <div class="tblwrap">
       <table>
         <tr><th>Model</th><th>Chart 1</th><th>Chart 2</th><th>Chart 3</th><th>Chart 4</th><th>Chart 5</th><th>Chart 6</th><th>Charts held</th></tr>
         <tr><td>Reference model</td><td>83.5%</td><td>96.0%</td><td>90.4%</td><td>96.3%</td><td>96.4%</td><td>95.3%</td><td>—</td></tr>
         <tr><td>Run 2</td><td class="p">88.5% · pass</td><td class="f">46.1%</td><td class="f">96.4%</td><td class="f">86.1%</td><td class="f">89.3%</td><td class="p">95.3% · pass</td><td>2 of 6</td></tr>
         <tr><td>Proof variant (header notes)</td><td>—</td><td class="p">pass</td><td class="p">97.1% · pass</td><td class="f">98.8%</td><td class="p">99.0% · pass</td><td class="p">99.6% · pass</td><td>4 of 6</td></tr>
-        <tr><td>Run 3</td><td colspan="6">Being read on all fifteen charts from the published candidate</td><td>—</td></tr>
+        <tr><td>Run 3</td><td colspan="6">Holds 14 of the fifteen layouts — the surname-first running header (chart 15) is the one failure; that layout shape is in the next training dataset</td><td>14 of 15</td></tr>
       </table>
     </div>
     <p class="note">Percentages are patient-name recognition on each chart; a chart can score high and still fail if the model also marks people who are not the patient.</p>
+    <p class="note">Across all fifteen layouts: run 3 holds 14, run 2 holds 10, and the header-notes proof variant holds 8.</p>
   </section>
 
   <section>

@@ -138,7 +138,7 @@
   <section>
     <p class="kicker">Session 2 — in progress</p>
     <h2>An architecture sweep on run 3's data</h2>
-    <p class="sub">One dataset, one recipe, one change at a time: eleven variants retrain run 3's data with a different base model or a single training change, so any movement belongs to the change. Eight are graded; the rest are in the queue.</p>
+    <p class="sub">One dataset, one recipe, one change at a time: eleven variants retrain run 3's data with a different base model or a single training change, so any movement belongs to the change. Ten are graded; the eleventh is training now, and two window variants on the clinical base follow it.</p>
     <div class="tblwrap">
       <table>
         <tr><th>Variant</th><th>The one change</th><th>Lines passed</th><th>Role accuracy (bar 97%)</th><th>Status</th></tr>
@@ -150,7 +150,9 @@
         <tr><td>A3r</td><td>Role-weighted loss (×2)</td><td>7 of 8</td><td class="f">71.66%</td><td><span class="status">Graded</span></td></tr>
         <tr><td>A2</td><td>Widest reading window (512)</td><td>6 of 8</td><td class="f">69.17%</td><td><span class="status">Graded</span></td></tr>
         <tr><td>A3b</td><td>8 epochs + role-weighted loss</td><td>5 of 8</td><td class="f">69.19%</td><td><span class="status">Graded</span></td></tr>
-        <tr><td>MiniLM · ELECTRA · compact BERT (12-layer)</td><td>Three further base models</td><td>—</td><td>—</td><td><span class="status wait">In the queue</span></td></tr>
+        <tr><td>MiniLM</td><td>MiniLM-L12 base</td><td>5 of 8</td><td class="f"><b>90.76%</b></td><td><span class="status">Graded</span></td></tr>
+        <tr><td>ELECTRA</td><td>ELECTRA-small base</td><td>6 of 8</td><td class="f">69.99%</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>Compact BERT (12-layer)</td><td>A further base model</td><td>—</td><td>—</td><td><span class="status wait">In training</span></td></tr>
         <tr><td>Clinical base, windows 256 / 512</td><td>The window question, asked of the clinical base</td><td>—</td><td>—</td><td><span class="status wait">In the queue</span></td></tr>
       </table>
     </div>
@@ -262,7 +264,7 @@
         <li><b>The base model is the ceiling.</b> Every adjustment on run 3's original base — wider windows, more epochs, role-weighted loss — landed within a few points of 75%, while changing the base moved the score by ten points or more.</li>
         <li><b>Role weighting hurt.</b> Doubling the loss on person labels scored 71.66% against the control's 74.87%, and combined with longer training it produced the weakest variant of the session. That knob is closed.</li>
         <li><b>Wider windows did not help.</b> A 256-token window added a point and a half; 512 tokens took nearly six points away.</li>
-        <li><b>Depth helped most.</b> The session's leader is not a newer architecture but a deeper version of the original base — eight layers instead of four — at 88.63%.</li>
+        <li><b>Depth helped most among the BERT variants.</b> A deeper version of the original base — eight layers instead of four — reached 88.63% and passes 7 of 8 lines. The session's highest role score belongs to MiniLM at 90.76%, though it passes fewer lines overall (5 of 8): role strength traded against completeness, and the combined variant has to weigh both.</li>
       </ul>
     </div>
   </section>
