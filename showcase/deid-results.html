@@ -128,6 +128,9 @@
         <tr><td>A3b — 8 epochs + role weight ×2</td><td>68,963</td><td>5 of 8</td><td class="f">69.19%</td><td>82.1%</td><td class="p">99.76%</td><td>—</td><td>29 MB</td><td>8.8×</td><td><span class="status">Graded</span></td></tr>
         <tr><td>MiniLM-L12 base</td><td>68,963</td><td>5 of 8</td><td class="f">90.76%</td><td>99.2%</td><td class="p">99.76%</td><td class="p">96.16%</td><td>34 MB</td><td>3.9×</td><td><span class="status">Graded</span></td></tr>
         <tr><td>ELECTRA-small base</td><td>68,963</td><td>6 of 8</td><td class="f">69.99%</td><td>85.0%</td><td class="p">99.76%</td><td class="p">95.78%</td><td>14 MB</td><td>6.8×</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>BERT L-12 base</td><td>68,963</td><td>6 of 8</td><td class="f">82.33%</td><td>94.2%</td><td class="p">99.70%</td><td class="p">96.10%</td><td>18 MB</td><td>6.7×</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>A4c — wider window (256)</td><td>68,963</td><td>6 of 8</td><td class="f">88.36%</td><td>93.8%</td><td class="p">99.76%</td><td class="p">95.85%</td><td>27 MB</td><td>3.8×</td><td><span class="status">Graded</span></td></tr>
+        <tr><td>A4c — widest window (512)</td><td>68,963</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="status blocked">Training failed — out of GPU memory</span></td></tr>
       </table>
     </div>
     <p class="note">Run 3's row is its official grading (December 4, 2026): seven of the eight graded lines pass, and role accuracy is the only failure. Its ninth line, on the seeded charts below, is graded separately from the published candidate. Full per-line detail for every graded run is kept in the project's evaluation record.</p>
@@ -173,7 +176,7 @@
     <p class="kicker">Why publish failures</p>
     <h2>The bar is the product</h2>
     <p class="sub">De-identification is a trust claim. Publishing the grading — including the runs that missed, and by how much — is how we show the claim is earned rather than asserted. When a candidate passes all nine lines, this page will say so, and the production default will change.</p>
-    <p class="note">Results as of December 4, 2026, 12:50 PM PT. Run 3 is officially graded (7 of 8 lines; role accuracy the only failure) and its candidate is published for the chart line. A second session — eleven variants on run 3's data, including both MobileBERT bases, wider reading windows, and role-weighted training — is running, and its rows will appear here as each grades. This page is updated as each run is graded. It describes a research and evaluation program; the models listed as candidates are not in production use.</p>
+    <p class="note">Results as of December 4, 2026, 9:40 PM PT. Session 2 is complete: all thirteen variants are accounted for above — twelve graded and one (window 512) that failed in training with a GPU out-of-memory error and has no grade. MiniLM-L12 leads on role accuracy at 90.76%; no candidate passes the 97% role bar yet. Two follow-on trials also completed: a local Qwen2.5-14B teacher trial kept 32 of 50 notes through the quality gate (18 rejected, 0 failed), below the Claude gate benchmark; a MedGemma 2 smoke test answered 0 of 3 invented notes (all three requests errored); and a Qwen teacher fine-tune attempt failed before training began, scoring 0 kept of 50 on its gate trial. This page is updated as each run is graded. It describes a research and evaluation program; the models listed as candidates are not in production use.</p>
   </section>
 
   <div style="margin:34px 0 10px">
