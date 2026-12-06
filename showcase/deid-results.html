@@ -150,7 +150,7 @@
         <tr><td>A4</td><td>Google MobileBERT base</td><td><span class="status">Graded (above)</span></td></tr>
         <tr><td>A4c</td><td>Clinical MobileBERT base — the base we start from</td><td><span class="status">Graded (above)</span></td></tr>
         <tr><td>A4b</td><td>Deeper BERT base (8 layers)</td><td><span class="status">Graded (above)</span></td></tr>
-        <tr><td>A5</td><td>The winning settings, combined</td><td><span class="status wait">Defined from A-series results</span></td></tr>
+        <tr><td>A5</td><td>The winning settings, combined</td><td><span class="status">Folded into run 4 — the five leading bases get full trainings</span></td></tr>
       </table>
     </div>
   </section>
@@ -158,7 +158,7 @@
   <section>
     <p class="kicker">The ninth line</p>
     <h2>Real chart layouts</h2>
-    <p class="sub">Fifteen real-world chart layouts, each graded on whether the model finds the patient's names without inventing patients who are not there. A candidate passes the ninth line only if every chart holds. None has held on all fifteen yet — run 3 comes closest, at 14 of 15. The table below details the original six layouts; the fifteen-layout totals follow it.</p>
+    <p class="sub">Fifteen real-world chart layouts, each graded on whether the model finds the patient's names without inventing patients who are not there. A candidate passes the ninth line only if every chart holds. None has held on all fifteen yet — run 3 and the MiniLM variant come closest, at 14 of 15. The table below details the original six layouts; the fifteen-layout totals follow it.</p>
     <div class="tblwrap">
       <table>
         <tr><th>Model</th><th>Chart 1</th><th>Chart 2</th><th>Chart 3</th><th>Chart 4</th><th>Chart 5</th><th>Chart 6</th><th>Charts held</th></tr>
@@ -166,17 +166,21 @@
         <tr><td>Run 2</td><td class="p">88.5% · pass</td><td class="f">46.1%</td><td class="f">96.4%</td><td class="f">86.1%</td><td class="f">89.3%</td><td class="p">95.3% · pass</td><td>2 of 6</td></tr>
         <tr><td>Proof variant (header notes)</td><td>—</td><td class="p">pass</td><td class="p">97.1% · pass</td><td class="f">98.8%</td><td class="p">99.0% · pass</td><td class="p">99.6% · pass</td><td>4 of 6</td></tr>
         <tr><td>Run 3</td><td colspan="6">Holds 14 of the fifteen layouts — the surname-first running header (chart 15) is the one failure; that layout shape is in the next training dataset</td><td>14 of 15</td></tr>
+        <tr><td>MiniLM-L12 base</td><td colspan="6">Holds 14 of the fifteen layouts — the surname-first running header (chart 15) is the one failure; that layout shape is in the next training dataset</td><td>14 of 15</td></tr>
+        <tr><td>A4c — wider window (256)</td><td colspan="6">Holds 13 of the fifteen layouts — charts 4 and 5 fail</td><td>13 of 15</td></tr>
+        <tr><td>A4b — deeper BERT base (8 layers)</td><td colspan="6">Holds 12 of the fifteen layouts — charts 3, 4 and 5 fail</td><td>12 of 15</td></tr>
+        <tr><td>A4c — Clinical MobileBERT base</td><td colspan="6">Holds 11 of the fifteen layouts — charts 3, 4, 5 and 15 fail</td><td>11 of 15</td></tr>
       </table>
     </div>
     <p class="note">Percentages are patient-name recognition on each chart; a chart can score high and still fail if the model also marks people who are not the patient.</p>
-    <p class="note">Across all fifteen layouts: run 3 holds 14, run 2 holds 10, and the header-notes proof variant holds 8.</p>
+    <p class="note">Across all fifteen layouts: run 3 and the MiniLM variant hold 14, the wider-window clinical variant holds 13, the deeper BERT variant holds 12, the clinical variant holds 11, run 2 holds 10, and the header-notes proof variant holds 8.</p>
   </section>
 
   <section>
     <p class="kicker">Why publish failures</p>
     <h2>The bar is the product</h2>
     <p class="sub">De-identification is a trust claim. Publishing the grading — including the runs that missed, and by how much — is how we show the claim is earned rather than asserted. When a candidate passes all nine lines, this page will say so, and the production default will change.</p>
-    <p class="note">Results as of December 4, 2026, 9:40 PM PT. Session 2 is complete: all thirteen variants are accounted for above — twelve graded and one (window 512) that failed in training with a GPU out-of-memory error and has no grade. MiniLM-L12 leads on role accuracy at 90.76%; no candidate passes the 97% role bar yet. Two follow-on trials also completed: a local Qwen2.5-14B teacher trial kept 32 of 50 notes through the quality gate (18 rejected, 0 failed), below the Claude gate benchmark; a MedGemma 2 smoke test answered 0 of 3 invented notes (all three requests errored); and a Qwen teacher fine-tune attempt failed before training began, scoring 0 kept of 50 on its gate trial. This page is updated as each run is graded. It describes a research and evaluation program; the models listed as candidates are not in production use.</p>
+    <p class="note">Results as of December 5, 2026, 5:10 PM PT. Session 2 is complete: all thirteen variants are accounted for above — twelve graded and one (window 512) that failed in training with a GPU out-of-memory error and has no grade. MiniLM-L12 leads on role accuracy at 90.76%; no candidate passes the 97% role bar yet. The four leading variants have since been graded on the fifteen real-world chart layouts (above). Three follow-on trials also completed: a local Qwen2.5-14B teacher trial kept 32 of 50 notes through the quality gate (18 rejected, 0 failed), below the Claude gate benchmark; a MedGemma 2 smoke test answered all 3 invented notes — two exactly right, one with no usable answer; and a fine-tune of that local teacher on the kept synthetic notes is now in training, with its gate trial to follow. Run 4 is set: the five leading bases get full trainings on a 94,963-note dataset, and the base is selected once all five are graded. This page is updated as each run is graded. It describes a research and evaluation program; the models listed as candidates are not in production use.</p>
   </section>
 
   <div style="margin:34px 0 10px">
